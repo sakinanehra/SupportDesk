@@ -18,16 +18,19 @@ public class SystemService {
 
     private final JdbcTemplate jdbcTemplate;
     private final String applicationName;
+    private final boolean showDetails;
 
     public SystemService(JdbcTemplate jdbcTemplate,
-                         @Value("${spring.application.name}") String applicationName) {
+                         @Value("${spring.application.name}") String applicationName,
+                         @Value("${supportdesk.health.show-details:true}") boolean showDetails) {
         this.jdbcTemplate = jdbcTemplate;
         this.applicationName = applicationName;
+        this.showDetails = showDetails;
     }
 
     public HealthResponse checkHealth() {
         boolean databaseUp = isDatabaseUp();
-        String schemaVersion = databaseUp ? latestSchemaVersion() : "unknown";
+        String schemaVersion = !databaseUp ? "unknown" : (showDetails ? latestSchemaVersion() : "hidden");
         return new HealthResponse(
                 applicationName,
                 databaseUp ? "UP" : "DEGRADED",

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5046e5">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/DMSans-Variable.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/BricolageGrotesque-Bold.woff" as="font" type="font/woff" crossorigin>
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/variables.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/components.css">
+<link rel="stylesheet" href="/css/layout.css">
+<title>Create a workspace - SupportDesk</title>
+</head>
+<body class="auth-page">
+  <aside class="auth-aside">
+    <a class="brand " href="/"><span class="brand-mark"><svg viewBox="0 0 32 32" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M9 11a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-4l-4 3.5V20h0a3 3 0 0 1-3-3z"/></svg></span><span>SupportDesk</span></a>
+    <div>
+      <h2>Support that keeps every promise.</h2>
+      <p>Track every customer request from the first message to the final answer, with clear ownership and a complete history.</p>
+      <ul class="auth-points">
+        <li><span class="tick"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>A private, secure workspace for every company</li>
+        <li><span class="tick"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Assign tickets and always know who is handling what</li>
+        <li><span class="tick"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Internal notes your customers never see</li>
+      </ul>
+      <div class="float-stack" aria-hidden="true">
+        <div class="float-card fc-1"><span class="fc-ico"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Ticket resolved</b><span class="sub">Customer notified</span></div></div>
+        <div class="float-card fc-2"><span class="fc-ico"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><b>New reply received</b><span class="sub">2 minutes ago</span></div></div>
+      </div>
+    </div>
+    <p class="small">&copy; SupportDesk</p>
+  </aside>
+  <main class="auth-main">
+    <span class="auth-theme" data-theme-toggle></span>
+    <div class="auth-card wide">
+      <a class="brand mobile-brand" href="/"><span class="brand-mark"><svg viewBox="0 0 32 32" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M9 11a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-4l-4 3.5V20h0a3 3 0 0 1-3-3z"/></svg></span><span>SupportDesk</span></a>
+      <h1>Create your workspace</h1>
+      <p class="text-muted">Set up your company's support desk. You will become its first administrator.</p>
+      <form id="company-form" novalidate>
+        <div data-form-error class="alert alert-error hidden" role="alert"></div>
+
+        <p class="form-section-title">Company</p>
+        <div class="form-row">
+          <div class="field">
+            <label for="companyName">Company name</label>
+            <input class="input" id="companyName" name="companyName" type="text" autocomplete="organization" maxlength="150" placeholder="Acme Support">
+          </div>
+          <div class="field">
+            <label for="companyEmail">Company contact email</label>
+            <input class="input" id="companyEmail" name="companyEmail" type="email" autocomplete="off" maxlength="255" placeholder="info@acme.com">
+          </div>
+        </div>
+        <div class="field">
+          <label for="slug">Workspace URL name</label>
+          <input class="input" id="slug" name="slug" type="text" autocomplete="off" maxlength="60" placeholder="acme-support">
+          <p class="field-hint">Your customers will register at: <span id="slug-preview"></span></p>
+        </div>
+
+        <p class="form-section-title">Administrator account</p>
+        <div class="form-row">
+          <div class="field">
+            <label for="adminName">Your name</label>
+            <input class="input" id="adminName" name="adminName" type="text" autocomplete="name" maxlength="100" placeholder="Your full name">
+          </div>
+          <div class="field">
+            <label for="adminEmail">Your email</label>
+            <input class="input" id="adminEmail" name="adminEmail" type="email" autocomplete="username" maxlength="255" placeholder="you@acme.com">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="adminPassword">Password</label>
+            <input class="input" id="adminPassword" name="adminPassword" type="password" autocomplete="new-password" data-rules>
+          </div>
+          <div class="field">
+            <label for="confirmPassword">Confirm password</label>
+            <input class="input" id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password">
+          </div>
+        </div>
+        <button type="submit" id="submit-btn" class="btn btn-primary btn-block btn-lg">Create workspace</button>
+      </form>
+      <p class="auth-footer">Already have an account? <a href="/login.html">Sign in</a></p>
+    </div>
+  </main>
+  <script type="module" src="/js/pages/register-company.js"></script>
+</body>
+</html>

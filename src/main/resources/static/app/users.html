@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5046e5">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/DMSans-Variable.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/BricolageGrotesque-Bold.woff" as="font" type="font/woff" crossorigin>
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/variables.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/components.css">
+<link rel="stylesheet" href="/css/layout.css">
+<title>Team - SupportDesk</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-column">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <div class="page-header page-header-row">
+          <div>
+            <h2>Team</h2>
+            <p>Manage the people in your workspace.</p>
+          </div>
+          <button class="btn btn-primary" id="add-user-btn" type="button">Add team member</button>
+        </div>
+        <div class="stack">
+          <section class="card hidden" id="add-user-card" aria-labelledby="add-user-title">
+            <div class="card-header"><h2 id="add-user-title">Add a team member</h2></div>
+            <div class="card-body">
+              <form id="user-form" novalidate>
+                <div data-form-error class="alert alert-error hidden" role="alert"></div>
+                <div class="inline-form">
+                  <div class="field">
+                    <label for="name">Full name</label>
+                    <input class="input" id="name" name="name" type="text" maxlength="100" autocomplete="off">
+                  </div>
+                  <div class="field">
+                    <label for="email">Email</label>
+                    <input class="input" id="email" name="email" type="email" maxlength="255" autocomplete="off">
+                  </div>
+                  <div class="field">
+                    <label for="role">Role</label>
+                    <select class="input" id="role" name="role">
+                      <option value="SUPPORT_AGENT">Support Agent</option>
+                      <option value="COMPANY_ADMIN">Company Admin</option>
+                    </select>
+                  </div>
+                </div>
+                <p class="field-hint">A temporary password is generated for the new person. They must change it at their first sign-in.</p>
+                <div class="row-actions">
+                  <button type="submit" id="user-submit" class="btn btn-primary">Create account</button>
+                  <button type="button" id="user-cancel" class="btn btn-secondary">Cancel</button>
+                </div>
+              </form>
+            </div>
+          </section>
+          <div id="secret-slot"></div>
+          <section class="card" aria-label="Team members">
+            <div class="toolbar">
+              <input class="input" id="u-search" type="search" placeholder="Search name or email" aria-label="Search team" maxlength="100">
+              <select class="input" id="u-role" aria-label="Filter by role">
+                <option value="">All roles</option>
+                <option value="COMPANY_ADMIN">Company Admin</option>
+                <option value="SUPPORT_AGENT">Support Agent</option>
+                <option value="CUSTOMER">Customer</option>
+              </select>
+              <select class="input" id="u-status" aria-label="Filter by status">
+                <option value="">All statuses</option>
+                <option value="ACTIVE">Active</option>
+                <option value="INACTIVE">Inactive</option>
+              </select>
+            </div>
+            <div id="users-body"></div>
+            <div class="pagination" id="users-pagination"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+  <script type="module" src="/js/pages/users.js"></script>
+</body>
+</html>

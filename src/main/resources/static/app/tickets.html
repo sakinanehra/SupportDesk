@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5046e5">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/DMSans-Variable.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/BricolageGrotesque-Bold.woff" as="font" type="font/woff" crossorigin>
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/variables.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/components.css">
+<link rel="stylesheet" href="/css/layout.css">
+<title>Tickets - SupportDesk</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-column">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <div class="page-header page-header-row">
+          <div>
+            <h2 id="page-title">Tickets</h2>
+            <p id="page-sub"></p>
+          </div>
+          <div class="row-actions">
+            <div class="segmented" role="group" aria-label="Choose view">
+              <button type="button" id="view-list" class="active"></button>
+              <button type="button" id="view-board"></button>
+            </div>
+            <a id="new-ticket-btn" class="btn btn-primary hidden" href="/app/ticket-new.html">New ticket</a>
+          </div>
+        </div>
+        <section class="card" aria-label="Ticket list">
+          <div class="chips" id="chips"></div>
+          <div class="toolbar" id="toolbar">
+            <input class="input" id="f-search" type="search" placeholder="Search subject or ticket number  ( / )" aria-label="Search tickets" maxlength="100">
+            <select class="input" id="f-status" aria-label="Filter by status">
+              <option value="">All statuses</option>
+              <optgroup label="Groups">
+                <option value="OPEN,ASSIGNED,REOPENED">Open (new, assigned, reopened)</option>
+                <option value="IN_PROGRESS,ESCALATED">In progress (incl. escalated)</option>
+                <option value="PENDING_CUSTOMER">Pending customer</option>
+                <option value="RESOLVED,CLOSED">Resolved / closed</option>
+              </optgroup>
+              <optgroup label="Single status">
+                <option value="OPEN">Open</option>
+                <option value="ASSIGNED">Assigned</option>
+                <option value="IN_PROGRESS">In progress</option>
+                <option value="PENDING_CUSTOMER">Pending customer</option>
+                <option value="ESCALATED">Escalated</option>
+                <option value="RESOLVED">Resolved</option>
+                <option value="CLOSED">Closed</option>
+                <option value="REOPENED">Reopened</option>
+              </optgroup>
+            </select>
+            <select class="input" id="f-priority" aria-label="Filter by priority">
+              <option value="">All priorities</option>
+              <option value="CRITICAL">Critical</option>
+              <option value="HIGH">High</option>
+              <option value="MEDIUM">Medium</option>
+              <option value="LOW">Low</option>
+            </select>
+            <select class="input" id="f-category" aria-label="Filter by category"><option value="">All categories</option></select>
+            <select class="input hidden" id="f-agent" aria-label="Filter by agent">
+              <option value="">All agents</option>
+              <option value="unassigned">Unassigned</option>
+            </select>
+            <select class="input" id="f-sort" aria-label="Sort tickets">
+              <option value="createdAt:desc">Newest first</option>
+              <option value="createdAt:asc">Oldest first</option>
+              <option value="updatedAt:desc">Recently updated</option>
+            </select>
+            <button class="btn btn-secondary" id="f-clear" type="button">Clear filters</button>
+          </div>
+          <div id="tickets-body"></div>
+          <div class="pagination" id="pagination"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+  <script type="module" src="/js/pages/tickets.js"></script>
+</body>
+</html>

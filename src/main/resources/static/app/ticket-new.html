@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5046e5">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/DMSans-Variable.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/BricolageGrotesque-Bold.woff" as="font" type="font/woff" crossorigin>
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/variables.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/components.css">
+<link rel="stylesheet" href="/css/layout.css">
+<title>New ticket - SupportDesk</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-column">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <a class="back-link" href="/app/tickets.html">&larr; Back to tickets</a>
+        <div class="page-header">
+          <h2>Create a support ticket</h2>
+          <p>Describe your problem and we will get back to you.</p>
+        </div>
+        <section class="card">
+          <div class="card-body" id="new-ticket-body">
+            <form id="ticket-form" novalidate>
+              <div data-form-error class="alert alert-error hidden" role="alert"></div>
+              <div class="field">
+                <label for="subject">Subject</label>
+                <input class="input" id="subject" name="subject" type="text" maxlength="200" placeholder="Short summary of the problem">
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="categoryId">Category</label>
+                  <select class="input" id="categoryId" name="categoryId"><option value="">Select a category</option></select>
+                </div>
+                <div class="field">
+                  <label for="priority">Priority</label>
+                  <select class="input" id="priority" name="priority">
+                    <option value="LOW">Low</option>
+                    <option value="MEDIUM" selected>Medium</option>
+                    <option value="HIGH">High</option>
+                    <option value="CRITICAL">Critical</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="description">Description</label>
+                <textarea class="input" id="description" name="description" maxlength="5000" rows="8" placeholder="What happened? What did you expect? Include any steps to reproduce."></textarea>
+                <p class="field-hint">Up to 5000 characters.</p>
+              </div>
+              <div class="row-actions">
+                <button type="submit" id="submit-btn" class="btn btn-primary">Submit ticket</button>
+                <a class="btn btn-secondary" href="/app/tickets.html">Cancel</a>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+  <script type="module" src="/js/pages/ticket-new.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5046e5">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/DMSans-Variable.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/BricolageGrotesque-Bold.woff" as="font" type="font/woff" crossorigin>
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/variables.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/components.css">
+<link rel="stylesheet" href="/css/layout.css">
+<title>Ticket - SupportDesk</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-column">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <a class="back-link" href="/app/tickets.html">&larr; Back to tickets</a>
+        <div id="ticket-root"></div>
+      </main>
+    </div>
+  </div>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+  <script type="module" src="/js/pages/ticket-detail.js"></script>
+</body>
+</html>

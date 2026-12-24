@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5046e5">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/DMSans-Variable.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/BricolageGrotesque-Bold.woff" as="font" type="font/woff" crossorigin>
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/variables.css">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/components.css">
+<link rel="stylesheet" href="/css/layout.css">
+<title>Categories - SupportDesk</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main-column">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <div class="page-header">
+          <h2>Categories</h2>
+          <p>Customers choose one of these when they create a ticket. Categories are deactivated, never deleted, so old tickets keep theirs.</p>
+        </div>
+        <div class="stack">
+          <section class="card" aria-labelledby="cat-form-title">
+            <div class="card-header"><h2 id="cat-form-title">Add a category</h2></div>
+            <div class="card-body">
+              <form id="category-form" novalidate>
+                <div data-form-error class="alert alert-error hidden" role="alert"></div>
+                <div class="inline-form">
+                  <div class="field">
+                    <label for="cat-name">Name</label>
+                    <input class="input" id="cat-name" name="name" type="text" maxlength="80" autocomplete="off">
+                  </div>
+                  <div class="field">
+                    <label for="cat-description">Description (optional)</label>
+                    <input class="input" id="cat-description" name="description" type="text" maxlength="255" autocomplete="off">
+                  </div>
+                </div>
+                <div class="row-actions">
+                  <button type="submit" id="cat-submit" class="btn btn-primary">Add category</button>
+                  <button type="button" id="cat-cancel" class="btn btn-secondary hidden">Cancel editing</button>
+                </div>
+              </form>
+            </div>
+          </section>
+          <section class="card" aria-label="All categories">
+            <div id="categories-body"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+  <script type="module" src="/js/pages/categories.js"></script>
+</body>
+</html>
